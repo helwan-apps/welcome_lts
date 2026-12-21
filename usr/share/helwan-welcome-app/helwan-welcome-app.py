@@ -485,7 +485,7 @@ class WelcomeApp(QWidget):
 			# زر تثبيت Helwan Linux
 			self.calamares_btn = calamares_btn = self.create_button(
 				_("Install Helwan Linux"),  # قابل للترجمة
-				lambda: subprocess.Popen(["calamares"])
+				lambda: subprocess.Popen(["pkexec", "calamares"])
 			)
 
 			# زر إدارة الأقراص GParted
