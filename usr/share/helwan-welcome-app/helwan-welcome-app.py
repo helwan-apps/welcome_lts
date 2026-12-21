@@ -491,7 +491,7 @@ class WelcomeApp(QWidget):
 			# زر إدارة الأقراص GParted
 			self.gparted_btn = gparted_btn = self.create_button(
 				_("Partition Manager (GParted)"),  # قابل للترجمة
-				lambda: subprocess.Popen(["gparted"])
+				lambda: subprocess.Popen(["pkexec", "gparted"])
 			)
 
 			# إضافة الأزرار إلى التخطيط
