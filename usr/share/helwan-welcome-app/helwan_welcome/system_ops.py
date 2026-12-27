@@ -3,6 +3,7 @@ import platform
 import shlex
 import shutil
 import subprocess
+import tempfile
 import webbrowser
 
 import psutil
@@ -69,21 +70,34 @@ class SystemOpsMixin:
     def launch_as_root(self, program):
         """Start a graphical program as root with sudo (any desktop, no polkit).
 
-        Uses `sudo -n` so it never waits for a password nobody can type,
-        and reports the error if sudo refuses.
+        The live user has no password: `sudo -S` gets an empty line, so it works
+        both with NOPASSWD and with an empty password, and never hangs waiting.
         """
+        # A file, not a pipe: Calamares logs a lot and a full pipe would freeze it.
+        log = tempfile.TemporaryFile(mode="w+", errors="replace")
         try:
-            proc = subprocess.Popen(["sudo", "-n", "-E", program],
-                                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-        except FileNotFoundError as e:
+            proc = subprocess.Popen(["sudo", "-S", "-p", "", "-E", program],
+                                    stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                                    stderr=log, text=True)
+        except OSError as e:
+            log.close()
             QMessageBox.critical(self, _("Error"), str(e))
             return
 
+        try:
+            proc.stdin.write("\n")
+            proc.stdin.close()
+        except BrokenPipeError:
+            pass  # sudo already exited; check() reports why
+
         def check():
             if proc.poll() not in (None, 0):
-                QMessageBox.critical(self, _("Error"), (proc.stderr.read() or "").strip())
+                log.seek(0)
+                message = log.read()[-2000:].strip()
+                QMessageBox.critical(self, _("Error"),
+                                     message or f"{program}: exit code {proc.returncode}")
 
-        QTimer.singleShot(2000, check)
+        QTimer.singleShot(3000, check)
 
     def is_yay_installed(self):
         try:
