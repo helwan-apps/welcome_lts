@@ -2,7 +2,7 @@
 pkgname=welcome_lts
 _pkgname=welcome_lts
 pkgver=1.0
-pkgrel=10
+pkgrel=11
 pkgdesc="Welcome application for helwanlinux"
 arch=('any')
 url="https://github.com/helwan-apps/welcome_lts"
