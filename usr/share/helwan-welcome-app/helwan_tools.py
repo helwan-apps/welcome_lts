@@ -23,11 +23,9 @@ def helwan_tools(parent, _):
             padding: 10px; 
             font-weight: bold;
             /* بيخلي العنوان يتبع لون النص الأساسي للنظام */
-            color: palette(text); 
         }
         QLabel { 
-            color: palette(window-text); 
-            font-size: 12px; 
+            font-size: 14px; 
             opacity: 0.8; /* بيخلي الكلام الوصفي أهدى شوية */
         }
         QPushButton { 
@@ -38,7 +36,7 @@ def helwan_tools(parent, _):
             background-color: palette(button);
             color: palette(button-text);
             margin-top: 5px;
-            font-size: 11px;
+            font-size: 13px;
         }
         QPushButton:hover { 
             /* تأثير بسيط عند الوقوف بالماوس يناسب الجهتين */
@@ -54,9 +52,9 @@ def helwan_tools(parent, _):
 
     # العنوان الداخلي للتبويب
     header = QLabel(_("Helwan System Diagnostics"))
-    header.setFont(QFont("Arial", 14, QFont.Bold))
+    header.setFont(QFont("Arial", 16, QFont.Bold))
     header.setAlignment(Qt.AlignCenter)
-    header.setStyleSheet("color: #333; margin-bottom: 10px;")
+    header.setStyleSheet("margin-bottom: 10px;")
     layout.addWidget(header)
 
     # --- 1. Momo ---
