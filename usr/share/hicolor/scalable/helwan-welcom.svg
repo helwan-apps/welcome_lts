@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Helwan Linux</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f9bb5"/>
+      <stop offset="1" stop-color="#1f3350"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#fbf5e6"/>
+      <stop offset="1" stop-color="#e6d9bc"/>
+    </radialGradient>
+  </defs>
+  <!-- app tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <!-- sun / cloud disc echoing the Helwan logo -->
+  <circle cx="256" cy="250" r="168" fill="url(#sun)"/>
+  <!-- H built from two obelisks with gilded pyramidion caps -->
+  <path d="M174 352 V176 H230 V352 Z" fill="#1f3350"/>
+  <path d="M282 352 V176 H338 V352 Z" fill="#1f3350"/>
+  <path d="M174 176 L202 132 L230 176 Z" fill="#c08a3e"/>
+  <path d="M282 176 L310 132 L338 176 Z" fill="#c08a3e"/>
+  <!-- crossbar -->
+  <rect x="230" y="236" width="52" height="40" fill="#1f3350"/>
+  <!-- plinth -->
+  <rect x="154" y="352" width="204" height="22" rx="4" fill="#1f3350"/>
+</svg>
