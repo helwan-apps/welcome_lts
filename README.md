@@ -67,7 +67,7 @@ welcome_lts/
 
 Notes
 - The window size follows the screen (about 55% x 82%, centered) and every tab scrolls, so it fits small and large displays.
-- On the live ISO the installer (Calamares) and GParted are started with `sudo -n -E`: no polkit, works on any desktop.
+- On the live ISO the installer (Calamares) and GParted are started with `sudo -S -E` (empty password or NOPASSWD): no polkit, works on any desktop.
 
 ## 📞 Contact
 
