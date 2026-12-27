@@ -33,17 +33,13 @@ package() {
     install -Dm755 "${srcdir}/${_pkgname}/usr/local/bin/helwan-welcome-first-run" "$pkgdir/usr/bin/helwan-welcome-first-run"
     install -Dm644 "${srcdir}/${_pkgname}/usr/share/applications/helwan-welcome-first-run.desktop" "$pkgdir/etc/xdg/autostart/helwan-welcome-first-run.desktop"
 
-    # 5. تثبيت الأيقونات
-    install -dm755 "$pkgdir/usr/share/icons/hicolor/scalable/apps"
-    install -dm755 "$pkgdir/usr/share/icons/hicolor/512x512/apps"
-
-    # البحث عن ملفات الأيقونة وتثبيتها بالاسم الصحيح الذي يطلبه ملف الـ .desktop
-    install -Dm644 "${srcdir}/${_pkgname}/usr/share/hicolor/512x512/helwan-welcom.png" \
-        "$pkgdir/usr/share/icons/hicolor/512x512/apps/helwan-welcome.png"
-    if [[ -f "${srcdir}/${_pkgname}/usr/share/hicolor/scalable/helwan-welcom.svg" ]]; then
-        install -Dm644 "${srcdir}/${_pkgname}/usr/share/hicolor/scalable/helwan-welcom.svg" \
-            "$pkgdir/usr/share/icons/hicolor/scalable/apps/helwan-welcome.svg"
-    fi
+    # 5. تثبيت الأيقونات (كل المقاسات + SVG) بالاسم الذي يطلبه ملف الـ .desktop
+    for size in 16 24 32 48 64 128 256 512; do
+        install -Dm644 "${srcdir}/${_pkgname}/usr/share/hicolor/${size}x${size}/helwan-welcom.png" \
+            "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/helwan-welcome.png"
+    done
+    install -Dm644 "${srcdir}/${_pkgname}/usr/share/hicolor/scalable/helwan-welcom.svg" \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/helwan-welcome.svg"
 
     # 6. ملفات الترجمة والترخيص
     find "${srcdir}/${_pkgname}/usr/share/helwan-welcome-app/locales" -name "base.mo" -print0 | while IFS= read -r -d $'\0' file; do
